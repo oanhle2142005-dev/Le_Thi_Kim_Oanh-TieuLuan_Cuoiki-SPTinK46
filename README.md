@@ -42,4 +42,4 @@ Dự án xây dựng quy trình học máy (Machine Learning) phân loại cảm
    pip install -r requirements.txt
 3. Khởi chạy máy chủ web
    ```bash
- python web.py
+    python web.py
