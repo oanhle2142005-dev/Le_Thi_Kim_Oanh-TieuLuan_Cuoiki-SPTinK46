@@ -1,0 +1,921 @@
+/* =========================================================
+   SENTILENS - CLOTHING REVIEW SENTIMENT ANALYSIS
+   Complete replacement for static/style.css
+   Compact two-column layout for screenshot capture
+========================================================= */
+
+/* 1. GLOBAL */
+:root {
+  --bg-dark: #070b18;
+  --bg-card: rgba(17, 27, 50, 0.94);
+  --bg-input: #0b1429;
+  --border: rgba(148, 163, 184, 0.18);
+  --text-main: #eaf0ff;
+  --text-muted: #9eacc7;
+  --text-soft: #8494b5;
+  --cyan: #22d3ee;
+  --purple: #8b5cf6;
+  --blue: #6366f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(124, 58, 237, 0.22),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 25%,
+      rgba(34, 211, 238, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #070b18, #101a32, #091326);
+  overflow-x: hidden;
+}
+
+/* 2. PAGE WIDTH */
+.page-shell {
+  width: min(1080px, calc(100% - 36px));
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 0 8px;
+}
+
+/* 3. HEADER / BRAND */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 5px 22px rgba(139, 92, 246, 0.3);
+}
+
+.brand-name {
+  margin: 0;
+  color: #f5f6ff;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.brand-name span {
+  color: var(--cyan);
+}
+
+.brand-caption {
+  margin-top: 3px;
+  color: var(--text-soft);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.top-status {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 30px;
+  background: rgba(34, 211, 238, 0.08);
+  color: #67e8f9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+/* 4. HERO / PAGE INTRODUCTION */
+.hero {
+  margin: 12px 0 12px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 0 0 7px;
+  color: #f5f6ff;
+  font-size: clamp(25px, 2.5vw, 31px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 780px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hero-line {
+  width: 75px;
+  height: 3px;
+  margin: 10px 0 8px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+}
+
+.topic-label {
+  color: #8194b8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* 5. MAIN TWO-COLUMN WORKSPACE */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 710px) 245px;
+  gap: 16px;
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+  max-width: 971px;
+  margin: 8px auto 0;
+}
+
+/* Shared card appearance */
+.panel,
+.side-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--bg-card);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.2);
+}
+
+/* 6. REVIEW ANALYZER CARD */
+.analyzer-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 15px 17px;
+}
+
+.section-kicker {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.section-heading h2 {
+  margin: 5px 0 5px;
+  color: #f3f5ff;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.section-heading p {
+  margin: 0 0 9px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.live-tag {
+  display: inline-block;
+  margin: 2px 0 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.1);
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+/* 7. INPUT FORM */
+.analyzer-card form {
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+.analyzer-card form label,
+.analyzer-card label {
+  display: block;
+  margin: 8px 0 4px;
+  color: #dce6f9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+
+.analyzer-card select,
+.analyzer-card textarea,
+.analyzer-card input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #334563;
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.analyzer-card select {
+  min-height: 37px;
+  height: 37px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.analyzer-card select option {
+  background: #111b32;
+  color: #ffffff;
+}
+
+.analyzer-card textarea {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  padding: 8px 10px;
+  resize: none;
+  line-height: 1.45;
+}
+
+.analyzer-card input {
+  min-height: 36px;
+  padding: 7px 10px;
+}
+
+.analyzer-card textarea::placeholder,
+.analyzer-card input::placeholder {
+  color: #64748b;
+}
+
+.analyzer-card select:focus,
+.analyzer-card textarea:focus,
+.analyzer-card input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.14);
+}
+
+.form-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 5px 0 8px;
+  color: var(--text-soft);
+  font-size: 10px;
+}
+
+/* 8. ACTION BUTTONS */
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 7px 0 0;
+}
+
+.analyzer-card button,
+.button-row button {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(100deg, #8b5cf6, #6366f1);
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(99, 102, 241, 0.22);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(34, 211, 238, 0.3) !important;
+  background: rgba(34, 211, 238, 0.09);
+  color: #67e8f9;
+}
+
+.analyzer-card button:hover,
+.button-row button:hover,
+.ai-open-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* 9. AI PROMPT ASSISTANT SIDEBAR */
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 245px;
+  min-width: 0;
+  margin: 0;
+}
+
+.side-card {
+  width: 100%;
+  padding: 14px;
+}
+
+.side-card-heading {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+/* AI assistant card */
+.ai-access-card {
+  padding: 14px 13px;
+  text-align: center;
+}
+
+.ai-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 8px auto 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  color: #ffffff;
+  font-size: 27px;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.25);
+}
+
+.ai-access-card h3 {
+  margin: 5px 0 7px;
+  color: #f3f5ff;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.ai-access-card .ai-description {
+  margin: 0 0 10px;
+  color: #a9b7ce;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ai-open-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #8b5cf6, #6366f1);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(99, 102, 241, 0.2);
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.ai-note {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.note-line {
+  width: 42px;
+  height: 2px;
+  margin-bottom: 7px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+}
+
+.ai-note p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* Remove the Project Information card */
+.project-card {
+  display: none !important;
+}
+
+/* 10. RESULT AREA */
+.results-area {
+  scroll-margin-top: 12px;
+}
+
+.result-card {
+  margin-top: 10px;
+  padding: 14px 15px;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 13px;
+  background: rgba(5, 12, 28, 0.65);
+}
+
+.result-card h3 {
+  margin: 4px 0 9px;
+  color: #f3f5ff;
+  font-size: 17px;
+}
+
+.result-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+}
+
+.result-detail strong {
+  color: #eaf0ff;
+}
+
+.detail-label {
+  color: var(--text-soft);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.review-detail {
+  display: block;
+}
+
+.review-detail p {
+  margin-top: 6px;
+  color: #dce6f9;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.prediction-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Sentiment labels */
+.sentiment {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.positive {
+  background: rgba(16, 185, 129, 0.13);
+  color: #6ee7b7;
+}
+
+.negative {
+  background: rgba(244, 63, 94, 0.13);
+  color: #fda4af;
+}
+
+/* Confidence */
+.confidence {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #a9b7ce;
+  font-size: 11px;
+}
+
+.confidence strong {
+  color: #67e8f9;
+  font-size: 13px;
+}
+
+.confidence-progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 7px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 20px;
+  background: #263550;
+}
+
+.confidence-progress::-webkit-progress-bar {
+  border-radius: 20px;
+  background: #263550;
+}
+
+.confidence-progress::-webkit-progress-value {
+  border-radius: 20px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+}
+
+.confidence-progress::-moz-progress-bar {
+  border-radius: 20px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+}
+
+.no-confidence {
+  margin-top: 9px;
+  color: var(--text-soft);
+  font-size: 10px;
+}
+
+/* 11. MODEL COMPARISON */
+.comparison-description {
+  margin: 0 0 8px;
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+}
+
+.comparison-row:last-child {
+  border-bottom: 0;
+}
+
+.comparison-model {
+  min-width: 0;
+}
+
+.comparison-model strong {
+  overflow-wrap: anywhere;
+}
+
+.comparison-confidence {
+  min-width: 55px;
+  color: #eaf0ff;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Tables, if used in comparison output */
+.result-card table,
+.comparison-card table,
+.comparison-results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.result-card th,
+.result-card td,
+.comparison-card th,
+.comparison-card td,
+.comparison-results th,
+.comparison-results td {
+  padding: 6px 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+/* 12. ERROR MESSAGE */
+.alert-error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.1);
+  color: #fda4af;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* 13. FOOTER */
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 5px 2px;
+  color: #71819f;
+  font-size: 9px;
+}
+
+/* 14. SCREENSHOT COMPACT MODE */
+@media (min-width: 1000px) and (max-height: 850px) {
+  .page-shell {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .topbar {
+    min-height: 42px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    font-size: 22px;
+  }
+
+  .hero {
+    margin: 7px 0 8px;
+  }
+
+  .eyebrow {
+    margin-bottom: 5px;
+  }
+
+  .hero h1 {
+    margin-bottom: 4px;
+    font-size: 26px;
+  }
+
+  .hero p {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .hero-line {
+    margin: 7px 0 6px;
+  }
+
+  .workspace {
+    margin-top: 6px;
+  }
+
+  .analyzer-card {
+    padding: 11px 14px;
+  }
+
+  .section-heading h2 {
+    margin: 3px 0;
+    font-size: 21px;
+  }
+
+  .section-heading p {
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+
+  .live-tag {
+    margin: 1px 0 3px;
+    padding: 5px 9px;
+  }
+
+  .analyzer-card form label,
+  .analyzer-card label {
+    margin: 6px 0 3px;
+  }
+
+  .analyzer-card select {
+    min-height: 34px;
+    height: 34px;
+  }
+
+  .analyzer-card textarea {
+    height: 64px;
+    min-height: 64px;
+    max-height: 64px;
+  }
+
+  .form-meta {
+    margin: 4px 0 6px;
+    font-size: 9px;
+  }
+
+  .button-row {
+    margin-top: 5px;
+    gap: 7px;
+  }
+
+  .analyzer-card button,
+  .button-row button {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .ai-access-card {
+    padding: 11px 12px;
+  }
+
+  .ai-icon {
+    width: 45px;
+    height: 45px;
+    margin: 5px auto 7px;
+    font-size: 23px;
+  }
+
+  .ai-access-card h3 {
+    margin: 4px 0 5px;
+    font-size: 14px;
+  }
+
+  .ai-access-card .ai-description {
+    margin-bottom: 7px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .ai-open-link {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .ai-note {
+    margin-top: 7px;
+  }
+
+  .ai-note p {
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  footer {
+    margin-top: 5px;
+    padding: 3px 2px;
+  }
+}
+
+/* 15. TABLET */
+@media (max-width: 950px) {
+  .page-shell {
+    width: calc(100% - 28px);
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .side-column {
+    max-width: 230px;
+  }
+}
+
+/* 16. MOBILE */
+@media (max-width: 700px) {
+  .page-shell {
+    width: calc(100% - 22px);
+    padding-top: 10px;
+  }
+
+  .topbar {
+    align-items: center;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-caption {
+    font-size: 8px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .top-status {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .hero {
+    margin: 16px 0 12px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .hero p {
+    font-size: 11px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .analyzer-card {
+    padding: 13px;
+  }
+
+  .side-column {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ai-access-card {
+    padding: 14px;
+  }
+
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-meta {
+    flex-direction: column;
+  }
+
+  .comparison-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .comparison-confidence {
+    grid-column: 2;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}

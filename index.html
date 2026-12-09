@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SentiLens | Clothing Review Sentiment Analysis</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="page-shell">
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+
+          <div>
+            <div class="brand-name">SENTI<span>LENS</span></div>
+
+            <div class="brand-caption">CLOTHING REVIEW ANALYSIS</div>
+          </div>
+        </div>
+
+        <div class="top-status">
+          <span class="status-dot"></span>
+          REVIEW ANALYZER
+        </div>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="eyebrow">MACHINE LEARNING PROJECT</div>
+
+        <h1>
+          Sentiment Analysis of
+          <span>Clothing Reviews.</span>
+        </h1>
+
+        <p>
+          Analyze customer feedback and discover opinions behind women's fashion
+          product reviews using machine learning.
+        </p>
+
+        <div class="hero-line"></div>
+
+        <div class="topic-label">WOMEN'S E-COMMERCE CLOTHING REVIEWS</div>
+      </section>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+        <!-- LEFT: ANALYZER -->
+        <section class="panel analyzer-card">
+          <div class="section-heading">
+            <div class="section-kicker">SENTIMENT ANALYSIS</div>
+
+            <h2>Review Analyzer</h2>
+
+            <p>Enter a customer review to analyze its sentiment.</p>
+          </div>
+
+          <div class="live-tag">TEXT-BASED REVIEW CLASSIFICATION</div>
+
+          <!-- INPUT FORM -->
+          <form method="POST" action="#results">
+            <label for="model"> SELECT MODEL </label>
+
+            <select name="model" id="model">
+  {% for model in models %}
+  <option value="{{ model }}" {% if selected_model == model %}selected{% endif %}>
+    {{ model }}
+  </option>
+  {% endfor %}
+</select>
+
+            <label for="comment"> CUSTOMER REVIEW </label>
+
+            <textarea
+              name="comment"
+              id="comment"
+              placeholder="Enter your clothing product review here..."
+              required
+            >
+{{ comment or '' }}</textarea
+            >
+
+            <div class="form-meta">
+              <span> Enter your product review above. </span>
+
+              <span> English reviews only </span>
+            </div>
+
+            <div class="button-row">
+              <button
+                type="submit"
+                name="action"
+                value="predict"
+                class="btn-primary"
+              >
+                ✦ Analyze Sentiment
+              </button>
+
+              <button
+                type="submit"
+                name="action"
+                value="compare"
+                class="btn-secondary"
+              >
+                ⇄ Compare Models
+              </button>
+            </div>
+          </form>
+
+          <!-- RESULTS -->
+          <div id="results" class="results-area">
+            {% if error %}
+
+            <div class="alert-error">{{ error }}</div>
+
+            {% endif %}
+
+            <!-- SINGLE MODEL RESULT -->
+            {% if result %}
+
+            <div class="result-card">
+              <div class="section-kicker">ANALYSIS RESULT</div>
+
+              <h3>Sentiment Prediction</h3>
+
+              <div class="result-detail">
+                <span class="detail-label"> Selected Model </span>
+
+                <strong> {{ result.model }} </strong>
+              </div>
+
+              <div class="result-detail review-detail">
+                <span class="detail-label"> Customer Review </span>
+
+                <p>{{ comment }}</p>
+              </div>
+
+              <div class="prediction-box">
+                <span class="detail-label"> Predicted Sentiment </span>
+
+                <span
+                  class="sentiment
+                            {{ 'positive' if result.sentiment == 'Positive' else 'negative' }}"
+                >
+                  {{ result.sentiment }}
+                </span>
+              </div>
+
+              {% if result.confidence is not none %}
+
+              <div class="confidence">
+                <span>Model Confidence</span>
+
+                <strong> {{ result.confidence }}% </strong>
+              </div>
+
+              <progress
+                class="confidence-progress"
+                max="100"
+                value="{{ result.confidence }}"
+              ></progress>
+
+              {% else %}
+
+              <p class="no-confidence">
+                Probability is not available for this model.
+              </p>
+
+              {% endif %}
+            </div>
+
+            {% endif %}
+
+            <!-- MODEL COMPARISON -->
+            {% if results %}
+
+            <div class="result-card comparison-card">
+              <div class="section-kicker">MODEL EVALUATION</div>
+
+              <h3>Comparison Results</h3>
+
+              <p class="comparison-description">
+                Predictions from the selected machine learning models.
+              </p>
+
+              {% for item in results %}
+
+              <div class="comparison-row">
+                <div class="comparison-model">
+                  <strong> {{ item.model }} </strong>
+                </div>
+
+                <span
+                  class="sentiment
+                            {{ 'positive' if item.sentiment == 'Positive' else 'negative' }}"
+                >
+                  {{ item.sentiment }}
+                </span>
+
+                <strong class="comparison-confidence">
+                  {% if item.confidence is not none %} {{ item.confidence }}% {%
+                  else %} N/A {% endif %}
+                </strong>
+              </div>
+
+              {% endfor %}
+            </div>
+
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- RIGHT: EXTERNAL AI ACCESS -->
+        <aside class="side-column">
+          <section class="side-card ai-access-card">
+            <div class="side-card-heading">AI PROMPT ASSISTANT</div>
+
+            <div class="ai-icon">✦</div>
+
+            <h3>Need help creating a prompt?</h3>
+
+            <p class="ai-description">
+              Connect to ChatGPT and ask it to create suitable prompts, generate
+              sample women's clothing reviews, or prepare testing data for
+              sentiment analysis.
+            </p>
+
+            <a
+              href="https://chatgpt.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ai-open-link"
+            >
+              ✦ Open ChatGPT
+              <span>↗</span>
+            </a>
+
+            <div class="ai-note">
+              <div class="note-line"></div>
+
+              <p>
+                Describe what you need. ChatGPT can help you prepare suitable
+                prompts and sample review text for this project.
+              </p>
+            </div>
+          </section>
+
+          <section class="side-card project-card">
+            <div class="side-card-heading">PROJECT INFORMATION</div>
+
+            <h3>About This Project</h3>
+
+            <p>
+              This project applies machine learning techniques to classify
+              customer opinions in women's e-commerce clothing reviews.
+            </p>
+
+            <div class="project-divider"></div>
+
+            <div class="project-info">
+              <span>Project</span>
+              <strong>Sentiment Analysis</strong>
+            </div>
+
+            <div class="project-info">
+              <span>Dataset</span>
+              <strong>Women's Clothing Reviews</strong>
+            </div>
+
+            <div class="project-info">
+              <span>Field</span>
+              <strong>Machine Learning</strong>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <span> SentiLens | Clothing Review Sentiment Analysis </span>
+
+        <span> Machine Learning Project · 2026 </span>
+      </footer>
+    </div>
+  </body>
+</html>
