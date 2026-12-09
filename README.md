@@ -40,3 +40,5 @@ Dự án xây dựng quy trình học máy (Machine Learning) phân loại cảm
 2. **Cài đặt thư viện cần thiết:** Mở Terminal/Command Prompt tại thư mục vừa giải nén và chạy lệnh:
    ```bash
    pip install -r requirements.txt
+3. Khởi chạy máy chủ web
+   py web.py
